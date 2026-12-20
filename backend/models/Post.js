@@ -5,6 +5,7 @@ module.exports = mongoose.model('Post', new mongoose.Schema({
   username: { type: String, required: true },
   text: { type: String, default: '', maxlength: 2000 },
   imageUrl: { type: String, default: '' },
+  shares: { type: Number, default: 0 },
   likes: [{ userId: mongoose.Schema.Types.ObjectId, username: String, _id: false }],
   comments: [{
     userId: mongoose.Schema.Types.ObjectId,

@@ -56,4 +56,21 @@ router.post('/:id/comments', auth, async (req, res) => {
   res.json(post);
 });
 
+// Share counter (+1 each time someone shares)
+router.post('/:id/share', async (req, res) => {
+  const post = await Post.findByIdAndUpdate(req.params.id, { $inc: { shares: 1 } }, { new: true });
+  if (!post) return res.status(404).json({ message: 'Post not found' });
+  res.json(post);
+});
+
+// Profile stats for the logged-in user
+router.get('/stats/me', auth, async (req, res) => {
+  const mine = await Post.find({ author: req.user.id }, 'likes comments');
+  res.json({
+    posts: mine.length,
+    likes: mine.reduce((a, p) => a + p.likes.length, 0),
+    comments: mine.reduce((a, p) => a + p.comments.length, 0),
+  });
+});
+
 module.exports = router;
