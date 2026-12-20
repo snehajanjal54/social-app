@@ -1,5 +1,7 @@
 // Small fetch wrapper that adds the JWT and throws readable errors
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://social-app-ytw4.onrender.com/api' : 'http://localhost:5000/api');
 
 export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token');
